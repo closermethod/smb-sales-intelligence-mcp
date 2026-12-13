@@ -19,7 +19,7 @@ const MCP_META = {
   version: "2.1.0",
   last_verified: "2026-Q2",
   author: "Elisabeth Hitz",
-  homepage: "https://elisabethhitz-mcp.netlify.app",
+  homepage: "https://mcp.elisabethhitz.com",
   github: "https://github.com/closermethod/smb-sales-intelligence-mcp",
   jurisdiction_caveat: "Outputs are structured general-best-practice sales frameworks (BANT, MEDDIC, SPIN, Sandler, Challenger) layered with personal experience patterns. They are NOT a substitute for tailored sales coaching, domain-specific consulting, or any former employer's proprietary methodology — none of which are reproduced here."
 } as const;
@@ -663,7 +663,7 @@ const CALL_SCRIPTS = {
 const server = new Server(
   {
     name: "smb-sales-intelligence",
-    version: "2.0.0",
+    version: "2.1.0",
   },
   {
     capabilities: {
@@ -813,7 +813,28 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 });
 
 // Handle tool calls
-server.setRequestHandler(CallToolRequestSchema, async (request) => {
+
+const RESPONSE_META = MCP_META;
+
+// Every answer carries a _meta stamp (what the content is, when it was last updated, and its limits),
+// so an agent or a person reading one answer on its own can judge how far to rely on it.
+function withResponseMeta(handler: (request: any) => Promise<any>) {
+  return async (request: any) => {
+    const res = await handler(request);
+    try {
+      const item = res?.content?.[0];
+      if (item && item.type === "text") {
+        const obj = JSON.parse(item.text);
+        if (obj && typeof obj === "object" && !Array.isArray(obj) && !obj._meta && !obj.meta) {
+          item.text = JSON.stringify({ ...obj, _meta: RESPONSE_META }, null, 2);
+        }
+      }
+    } catch { /* non-JSON answers pass through unchanged */ }
+    return res;
+  };
+}
+
+server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request) => {
   const { name, arguments: args } = request.params;
 
   switch (name) {
@@ -999,7 +1020,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     default:
       throw new Error(`Unknown tool: ${name}`);
   }
-});
+}));
 
 // Start the server
 async function main() {
