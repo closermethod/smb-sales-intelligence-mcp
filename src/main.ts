@@ -1,6 +1,6 @@
 /**
  * SMB Sales Intelligence MCP Server v2.1
- * By Elisabeth Hitz — built from 10+ years of B2B enterprise sales experience
+ * By Elisabeth Hitz, built from 10+ years of B2B enterprise sales experience
  *
  * 10 sales playbook frameworks for AI agents
  *
@@ -21,7 +21,7 @@ const MCP_META = {
   author: "Elisabeth Hitz",
   homepage: "https://mcp.elisabethhitz.com",
   github: "https://github.com/closermethod/smb-sales-intelligence-mcp",
-  jurisdiction_caveat: "Outputs are structured general-best-practice sales frameworks (BANT, MEDDIC, SPIN, Sandler, Challenger) layered with personal experience patterns. They are NOT a substitute for tailored sales coaching, domain-specific consulting, or any former employer's proprietary methodology — none of which are reproduced here."
+  jurisdiction_caveat: "Outputs are structured general-best-practice sales frameworks (BANT, MEDDIC, SPIN, Sandler, Challenger) layered with personal experience patterns. They are NOT a substitute for tailored sales coaching, domain-specific consulting, or any former employer's proprietary methodology, none of which are reproduced here."
 } as const;
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -39,17 +39,17 @@ const DISCOVERY_SCRIPTS = {
   professional: {
     tone: "professional",
     context: "Email, LinkedIn DM, formal settings",
-    template: `Great timing — quick 2 questions before I put anything together:
+    template: `Great timing, quick 2 questions before I put anything together:
 
 1. What's the main outcome you're hoping to achieve with this?
-2. What's driving the timeline — is there a launch date or deadline I should know about?
+2. What's driving the timeline, is there a launch date or deadline I should know about?
 
 Once I have that, I'll send 3 options that fit your situation.`
   },
   warm: {
     tone: "warm",
     context: "Existing relationship, warm intro, second touchpoint",
-    template: `Absolutely — 2 quick ones so I don't guess:
+    template: `Absolutely, 2 quick ones so I don't guess:
 
 1. What's the main goal here?
 2. Any deadline driving this?
@@ -70,7 +70,7 @@ Then options.`
 
 Quick question: is [specific problem you solve] something that's on your radar right now, or is this a 'not right now' situation?
 
-Either answer is fine — just want to know if it's worth sending more info.`
+Either answer is fine, just want to know if it's worth sending more info.`
   },
   inbound_lead: {
     tone: "inbound",
@@ -91,76 +91,76 @@ Once I know that, I'll make sure I'm showing you the right thing.`
 const OBJECTION_HANDLERS = {
   too_expensive: {
     objection: "Your price is too high",
-    psychology: "Price objections are rarely about price — they're about perceived value.",
-    response: "Fair point — let me ask: is it the total investment that feels off, or the value relative to what you're getting? Because I can usually solve one of those.",
+    psychology: "Price objections are rarely about price, they're about perceived value.",
+    response: "Fair point, let me ask: is it the total investment that feels off, or the value relative to what you're getting? Because I can usually solve one of those.",
     if_its_the_number: "Offer Option A with reduced scope. Never discount Option B.",
     if_its_the_value: "Restate the specific ROI: 'Most clients see X within Y weeks. Would that math work for you?'",
-    mistake_to_avoid: "Never immediately offer a discount — it signals your original price was fake."
+    mistake_to_avoid: "Never immediately offer a discount, it signals your original price was fake."
   },
   no_budget: {
     objection: "We don't have budget right now",
     psychology: "This is often a polite rejection, but sometimes it's real timing.",
-    response: "Makes sense — budget cycles are real. Quick question: is this 'not ever' or more 'not this quarter'? If it's timing, I'd rather hold your place than lose the conversation.",
+    response: "Makes sense, budget cycles are real. Quick question: is this 'not ever' or more 'not this quarter'? If it's timing, I'd rather hold your place than lose the conversation.",
     if_timing: "Set a specific follow-up date: 'I'll reach out [date]. Does that work?'",
     if_never: "Thank them, ask for referral: 'Totally understand. Anyone in your network who might be looking for this?'",
-    mistake_to_avoid: "Don't push back on budget — you can't create money that isn't there."
+    mistake_to_avoid: "Don't push back on budget, you can't create money that isn't there."
   },
   need_approval: {
     objection: "I need to check with my team/boss",
     psychology: "You're talking to an influencer, not the decision-maker.",
-    response: "Totally get it — is there anything I can put together that would make that conversation easier? A one-pager, ROI calc, anything?",
+    response: "Totally get it, is there anything I can put together that would make that conversation easier? A one-pager, ROI calc, anything?",
     follow_up: "Offer: 'Happy to jump on a quick call with them if that helps. Sometimes an outside voice makes it easier.'",
-    mistake_to_avoid: "Don't bypass them to reach the boss — you'll lose the champion."
+    mistake_to_avoid: "Don't bypass them to reach the boss, you'll lose the champion."
   },
   comparing_options: {
     objection: "We're looking at other vendors",
-    psychology: "Good sign — they're actively buying. Make sure you're comparing apples to apples.",
-    response: "Smart move — you should be. What's the main thing you're comparing on? Price, quality, turnaround, or something else?",
+    psychology: "Good sign, they're actively buying. Make sure you're comparing apples to apples.",
+    response: "Smart move, you should be. What's the main thing you're comparing on? Price, quality, turnaround, or something else?",
     follow_up: "Once you know their criteria, show how you win on that specific dimension.",
-    mistake_to_avoid: "Don't trash competitors — it makes you look insecure."
+    mistake_to_avoid: "Don't trash competitors, it makes you look insecure."
   },
   bad_timing: {
     objection: "Not the right time / too busy",
     psychology: "Either a soft rejection or genuine timing issue.",
     response: "Heard. Is this 'wrong quarter' or 'wrong week'? If it's just timing, I'd rather stay on your radar than start from scratch later.",
     follow_up: "Get specific: 'When would be better? I'll set a reminder and reach out then.'",
-    mistake_to_avoid: "Don't accept vague timing — pin them to a date."
+    mistake_to_avoid: "Don't accept vague timing, pin them to a date."
   },
   already_have_someone: {
     objection: "We already work with someone",
     psychology: "Loyalty is good, but most relationships aren't exclusive.",
-    response: "Nice — is that relationship locked in, or do you occasionally test new partners? Most brands I work with started as a 'test' alongside their existing team.",
+    response: "Nice, is that relationship locked in, or do you occasionally test new partners? Most brands I work with started as a 'test' alongside their existing team.",
     follow_up: "Offer low-risk trial: 'What if we did one small project? If it works, great. If not, no hard feelings.'",
-    mistake_to_avoid: "Don't try to replace — try to complement."
+    mistake_to_avoid: "Don't try to replace, try to complement."
   },
   send_info: {
     objection: "Can you just send your portfolio/deck/info?",
     psychology: "They're trying to skip the conversation. Don't let them.",
-    response: "Absolutely — before I do, quick context question: what's the main problem you're trying to solve? Helps me send the most relevant stuff.",
+    response: "Absolutely, before I do, quick context question: what's the main problem you're trying to solve? Helps me send the most relevant stuff.",
     follow_up: "Always qualify before sending generic materials.",
-    mistake_to_avoid: "Don't send a generic portfolio — you'll get ghosted."
+    mistake_to_avoid: "Don't send a generic portfolio, you'll get ghosted."
   },
   need_to_think: {
     objection: "Let me think about it",
     psychology: "There's a specific blocker they're not saying.",
-    response: "Of course — what's the main thing you're weighing? If it's timing, scope, or budget, I might be able to help narrow it down.",
+    response: "Of course, what's the main thing you're weighing? If it's timing, scope, or budget, I might be able to help narrow it down.",
     follow_up: "Once you identify the real blocker, address it directly.",
-    mistake_to_avoid: "Don't say 'take your time' — that kills urgency."
+    mistake_to_avoid: "Don't say 'take your time', that kills urgency."
   },
   too_soon: {
     objection: "It's too early for us to think about this",
     psychology: "They don't see the cost of waiting.",
     response: "Totally fair. Quick question: what needs to happen before this becomes a priority? I want to make sure I reach out at the right time.",
     follow_up: "Understand their buying triggers, then follow up when those triggers happen.",
-    mistake_to_avoid: "Don't push — you'll burn the relationship."
+    mistake_to_avoid: "Don't push, you'll burn the relationship."
   },
   ghosting: {
     objection: "No response to follow-ups",
-    psychology: "They're not saying no — they're saying 'not urgent enough to respond.'",
+    psychology: "They're not saying no, they're saying 'not urgent enough to respond.'",
     day_5_message: "Had a thought for your [product/campaign]: [specific idea or observation]. Want me to build that into the proposal?",
-    day_7_message: "Closing the loop — reply 'A', 'B', or 'C' if you want to pick this back up. Otherwise, I'll assume timing shifted.",
+    day_7_message: "Closing the loop, reply 'A', 'B', or 'C' if you want to pick this back up. Otherwise, I'll assume timing shifted.",
     day_14_message: "Saw you just [launched X / posted Y]. If you need help with [specific thing], I have a slot this week.",
-    mistake_to_avoid: "Never send 'just checking in' — it adds no value."
+    mistake_to_avoid: "Never send 'just checking in', it adds no value."
   }
 };
 
@@ -173,19 +173,19 @@ const FOLLOWUP_SEQUENCES = {
     name: "After sending proposal/quote",
     day_1: {
       timing: "24 hours",
-      template: "Quick check — did you want to go with A, B, or C? Happy to lock in dates once you pick.",
+      template: "Quick check, did you want to go with A, B, or C? Happy to lock in dates once you pick.",
       psychology: "Simple, no pressure, just asking for the decision."
     },
     day_3: {
       timing: "3 days",
-      template: "Still deciding between options, or did timing shift? Either way fine — just want to make sure I hold your slot if needed.",
+      template: "Still deciding between options, or did timing shift? Either way fine, just want to make sure I hold your slot if needed.",
       psychology: "Creates scarcity without being pushy."
     },
     day_5: {
       timing: "5 days - MOST IMPORTANT",
       template: "Had a thought for your [product/campaign]: [specific idea]. Want me to build that into Option B?",
       psychology: "Adds value, shows you're thinking about their business. This reopens 30-40% of dead conversations.",
-      note: "This is your highest-leverage message. Spend time making the idea specific."
+      note: "This is the message that matters most. Spend time making the idea specific."
     },
     day_7: {
       timing: "7 days",
@@ -220,26 +220,26 @@ const FOLLOWUP_SEQUENCES = {
     name: "Cold outreach sequence",
     email_1: {
       timing: "Day 0",
-      template: "Subject: Quick question about [their problem]\n\nHi [Name],\n\n[One line about them — not generic]\n\nI help companies like [similar company] solve [specific problem]. Is this something you're actively working on, or is this a 'not right now' situation?\n\nEither answer is fine.\n\n[Your name]",
+      template: "Subject: Quick question about [their problem]\n\nHi [Name],\n\n[One line about them, not generic]\n\nI help companies like [similar company] solve [specific problem]. Is this something you're actively working on, or is this a 'not right now' situation?\n\nEither answer is fine.\n\n[Your name]",
       psychology: "Permission-based. Not asking for their time."
     },
     email_2: {
       timing: "Day 3",
-      template: "Subject: Re: Quick question about [their problem]\n\n[Name] — bumping this up. Is [problem] on your radar right now?\n\nIf not, no worries at all.",
+      template: "Subject: Re: Quick question about [their problem]\n\n[Name], bumping this up. Is [problem] on your radar right now?\n\nIf not, no worries at all.",
       psychology: "Short, respectful bump."
     },
     email_3: {
       timing: "Day 7",
-      template: "Subject: Re: Quick question about [their problem]\n\nLast one from me — if [problem] becomes a priority later, here's a [resource/case study] that might help:\n\n[Link]\n\nGood luck with [something specific to them].",
+      template: "Subject: Re: Quick question about [their problem]\n\nLast one from me, if [problem] becomes a priority later, here's a [resource/case study] that might help:\n\n[Link]\n\nGood luck with [something specific to them].",
       psychology: "Adds value, closes loop, leaves door open."
     }
   },
   revival: {
     name: "Reviving dead leads (90+ days old)",
-    approach: "Reference something new — their news, your news, or market news",
+    approach: "Reference something new, their news, your news, or market news",
     template_their_news: "Saw [Company] just [launched/raised/announced X]. Congrats! Is [original problem] still something you're thinking about? I've helped a few similar companies with it recently.",
-    template_your_news: "Quick update — I just [launched/completed/achieved X]. Made me think of our earlier conversation about [topic]. Is that still on your radar?",
-    template_market: "With [industry trend/event], I've been getting a lot of questions about [topic]. Thought of our earlier chat — is this something you're running into now?",
+    template_your_news: "Quick update. I just [launched/completed/achieved X]. Made me think of our earlier conversation about [topic]. Is that still on your radar?",
+    template_market: "With [industry trend/event], I've been getting a lot of questions about [topic]. Thought of our earlier chat, is this something you're running into now?",
     psychology: "New context = new conversation. Never reference the old silence."
   }
 };
@@ -251,7 +251,7 @@ const FOLLOWUP_SEQUENCES = {
 const CLOSING_SCRIPTS = {
   standard: {
     name: "Standard close",
-    script: "Perfect — should I send the invoice to this email, or is there a billing contact?",
+    script: "Perfect, should I send the invoice to this email, or is there a billing contact?",
     when_to_use: "After they verbally commit to an option"
   },
   assumptive: {
@@ -266,17 +266,17 @@ const CLOSING_SCRIPTS = {
   },
   scarcity: {
     name: "Scarcity close",
-    script: "I have a slot opening [day] — if you want it, I can hold it with a deposit. Want me to send the link?",
+    script: "I have a slot opening [day], if you want it, I can hold it with a deposit. Want me to send the link?",
     when_to_use: "When you're genuinely busy and slots are limited"
   },
   retainer: {
     name: "Retainer upsell",
-    script: "A lot of my clients end up wanting ongoing work after the first project. If you want, I can include a retainer option — usually saves 15-20% vs. one-offs.",
+    script: "A lot of my clients end up wanting ongoing work after the first project. If you want, I can include a retainer option, usually saves 15-20% vs. one-offs.",
     when_to_use: "After first project goes well, or during initial negotiation"
   },
   choice: {
     name: "Choice close",
-    script: "So are you thinking Option A or Option B? Either works — just want to get you started.",
+    script: "So are you thinking Option A or Option B? Either works, just want to get you started.",
     when_to_use: "When they're stuck between options"
   },
   next_step: {
@@ -323,33 +323,33 @@ const PRICING_FRAMEWORK = {
   },
   template: `Based on what you shared, here are 3 options:
 
-**Option A (Starter):** [Deliverable] — $[price]
+**Option A (Starter):** [Deliverable], $[price]
 • [Scope details]
 • [What's included]
 • Best for: [who this is for]
 
-**Option B (Most Popular ⭐):** [Deliverable] — $[price]
+**Option B (Most Popular ⭐):** [Deliverable], $[price]
 • [Scope details]
 • [What's included]
 • Best for: [who this is for]
 
-**Option C (Premium):** [Deliverable] — $[price]
+**Option C (Premium):** [Deliverable], $[price]
 • [Scope details]
 • [What's included]
 • Best for: [who this is for]
 
 Happy to walk through any of these. Which feels closest to what you need?`,
   rules: [
-    "ALWAYS present 3 options — never just 1",
+    "ALWAYS present 3 options, never just 1",
     "Label Option B as 'Most Popular' or put a star next to it",
-    "If they ask for discount, reduce scope (offer A) — never reduce B's price",
+    "If they ask for discount, reduce scope (offer A), never reduce B's price",
     "If they want something between A and B, create a new B with adjusted scope",
     "Option C should feel luxurious, not ridiculous"
   ],
   handling_discount_requests: {
     request: "Can you do any better on price?",
     response: "I hear you. Here's what I can do: I can adjust the scope to fit a smaller budget. Would Option A work, or do you need something specific from Option B?",
-    rule: "Trade scope for price — never just lower the number."
+    rule: "Trade scope for price, never just lower the number."
   }
 };
 
@@ -366,17 +366,17 @@ const EMEA_INTELLIGENCE = {
       "Concrete ROI with numbers",
       "Case studies from recognized brands",
       "Clear, specific value propositions",
-      "Respecting their time — keep meetings to 30 min",
+      "Respecting their time, keep meetings to 30 min",
       "British spelling in all materials"
     ],
     what_kills_deals: [
       "Overselling or superlatives ('best', 'amazing', 'incredible')",
-      "Aggressive follow-up — feels desperate",
+      "Aggressive follow-up, feels desperate",
       "Vague pitches without specifics",
       "American spelling (color vs colour)",
       "Showing up late or going over time"
     ],
-    email_template: "Hi [Name], I came across [Company] while researching [industry] — specifically noticed [specific observation]. I help similar companies achieve [outcome]. Worth a brief call to see if there's a fit? Happy to keep it to 20 minutes.",
+    email_template: "Hi [Name], I came across [Company] while researching [industry], specifically noticed [specific observation]. I help similar companies achieve [outcome]. Worth a brief call to see if there's a fit? Happy to keep it to 20 minutes.",
     sales_cycle: "2-4 weeks SMB, 6-12 weeks enterprise",
     culture_note: "Brits appreciate dry humor and self-deprecation. Don't be too earnest."
   },
@@ -387,7 +387,7 @@ const EMEA_INTELLIGENCE = {
     what_works: [
       "Warmth and genuine personality",
       "Shared connections (always mention mutual contacts)",
-      "Local references — show you know the Irish tech ecosystem",
+      "Local references, show you know the Irish tech scene",
       "Moving at their pace, not yours",
       "Meeting for coffee/pints when possible"
     ],
@@ -398,9 +398,9 @@ const EMEA_INTELLIGENCE = {
       "Not asking about them personally",
       "Aggressive American-style selling"
     ],
-    email_template: "Hi [Name], I came across you through [connection/event]. I work with companies in the Irish tech scene on [outcome] — would love to connect if it makes sense. No pressure either way.",
+    email_template: "Hi [Name], I came across you through [connection/event]. I work with companies in the Irish tech scene on [outcome], would love to connect if it makes sense. No pressure either way.",
     sales_cycle: "Faster with warm intros. Referrals can cut cycles in half.",
-    culture_note: "The Irish tech community is tight-knit. Reputation travels fast — good and bad."
+    culture_note: "The Irish tech community is tight-knit. Reputation travels fast, good and bad."
   },
   spain: {
     market: "Spain",
@@ -409,8 +409,8 @@ const EMEA_INTELLIGENCE = {
     what_works: [
       "Building trust over multiple touchpoints",
       "Spanish language for local SMBs (English OK for international cos)",
-      "Video calls or in-person — text alone is impersonal",
-      "Patience — rushing is seen as disrespectful",
+      "Video calls or in-person, text alone is impersonal",
+      "Patience, rushing is seen as disrespectful",
       "Understanding the decision-making hierarchy"
     ],
     what_kills_deals: [
@@ -433,7 +433,7 @@ const EMEA_INTELLIGENCE = {
       "Data, case studies, and proof points",
       "Clear GDPR compliance statements",
       "Formal address (Herr/Frau) in initial contact",
-      "Patience — they will analyze everything"
+      "Patience, they will analyze everything"
     ],
     what_kills_deals: [
       "Casual tone too early",
@@ -452,7 +452,7 @@ const EMEA_INTELLIGENCE = {
     communication_style: "Formal initially, warmer over time. Appreciate elegance and logic.",
     what_works: [
       "French language where possible (especially for local cos)",
-      "Intellectual credibility — they respect expertise",
+      "Intellectual credibility, they respect expertise",
       "Respecting hierarchy and formal channels",
       "Quality over quantity in all communications",
       "Taking time for small talk before business"
@@ -460,7 +460,7 @@ const EMEA_INTELLIGENCE = {
     what_kills_deals: [
       "English-only to local French companies",
       "Generic, mass-produced messaging",
-      "Aggressive follow-up — seen as crude",
+      "Aggressive follow-up, seen as crude",
       "Underestimating their sophistication",
       "Skipping the relationship-building phase"
     ],
@@ -471,12 +471,12 @@ const EMEA_INTELLIGENCE = {
   netherlands: {
     market: "Netherlands",
     buyer_psychology: "Direct, pragmatic, and egalitarian. Don't waste their time with fluff.",
-    communication_style: "Very direct — they'll tell you exactly what they think.",
+    communication_style: "Very direct, they'll tell you exactly what they think.",
     what_works: [
       "Get to the point quickly",
       "Honesty and transparency (they'll call out BS)",
       "Practical value propositions",
-      "Treating everyone as equals — hierarchy is flat",
+      "Treating everyone as equals, hierarchy is flat",
       "English is widely spoken, but Dutch appreciated"
     ],
     what_kills_deals: [
@@ -528,7 +528,7 @@ Not sure if this is relevant for you, but I help [type of company] with [specifi
 
 Is that something you're actively working on, or is this a 'not right now' situation?
 
-Either answer is fine — just don't want to waste your time.
+Either answer is fine, just don't want to waste your time.
 
 [Your name]`,
     psychology: "Permission-based. Respects their time. Easy to respond to."
@@ -566,7 +566,7 @@ Open to a brief call?
     subject: "How [similar company] achieved [result]",
     body: `Hi [Name],
 
-Just wrapped up a project with [similar company] — helped them [specific result].
+Just wrapped up a project with [similar company], helped them [specific result].
 
 Given what [their company] is doing with [specific thing], thought there might be a parallel.
 
@@ -580,7 +580,7 @@ Worth a quick call to see if it's relevant?
     subject: "Closing the loop",
     body: `Hi [Name],
 
-I've reached out a few times about [topic] — haven't heard back, so I'll assume the timing isn't right.
+I've reached out a few times about [topic], haven't heard back, so I'll assume the timing isn't right.
 
 If [problem you solve] becomes a priority later, feel free to reach out. I'll be here.
 
@@ -602,7 +602,7 @@ const CALL_SCRIPTS = {
     structure: {
       opening: {
         time: "2 min",
-        script: "Thanks for taking the time. Before we dive in, I want to set expectations — my goal today is to understand what you're working on and see if there's a fit. If there is, great. If not, totally fine — I'll point you in the right direction. Sound good?"
+        script: "Thanks for taking the time. Before we dive in, I want to set expectations, my goal today is to understand what you're working on and see if there's a fit. If there is, great. If not, totally fine. I'll point you in the right direction. Sound good?"
       },
       their_situation: {
         time: "10 min",
@@ -623,7 +623,7 @@ const CALL_SCRIPTS = {
       },
       closing: {
         time: "3 min",
-        script: "Before we wrap — is there anything else I should know? Anyone else who needs to be involved? Any timeline I should be aware of?"
+        script: "Before we wrap, is there anything else I should know? Anyone else who needs to be involved? Any timeline I should be aware of?"
       }
     }
   },
@@ -635,10 +635,10 @@ const CALL_SCRIPTS = {
         script: "Hi [Name], this is [Your name] from [Company]. Did I catch you at a bad time?"
       },
       reason: {
-        script: "I'll be quick — I'm reaching out because I noticed [observation about their company]. I help similar companies with [outcome]. Is that something you're working on right now?"
+        script: "I'll be quick. I'm reaching out because I noticed [observation about their company]. I help similar companies with [outcome]. Is that something you're working on right now?"
       },
       if_yes: {
-        script: "Great — can I ask what's driving that? What's the main challenge you're running into?"
+        script: "Great, can I ask what's driving that? What's the main challenge you're running into?"
       },
       if_no: {
         script: "No worries. Is this 'not right now' or 'not ever'? If it's timing, I'm happy to reach out later."
@@ -649,8 +649,8 @@ const CALL_SCRIPTS = {
     },
     rules: [
       "Keep it under 3 minutes",
-      "Don't pitch — just qualify",
-      "If they're busy, ask for a better time — don't launch into your script",
+      "Don't pitch, just qualify",
+      "If they're busy, ask for a better time, don't launch into your script",
       "Sound like a person, not a robot reading a script"
     ]
   }
@@ -850,9 +850,9 @@ server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request)
             psychology: "When prospects invest in answering questions, they're more likely to buy.",
             script: script,
             pushback_handlers: {
-              just_send_rate: "Happy to — I just need those details so I don't under or overquote.",
+              just_send_rate: "Happy to. I just need those details so I don't under or overquote.",
               need_ballpark: "Totally get it. The reason I ask: scope changes the pricing significantly.",
-              send_portfolio: "Happy to share — quick context first: what's the main goal here?"
+              send_portfolio: "Happy to share, quick context first: what's the main goal here?"
             }
           }, null, 2)
         }]
@@ -868,9 +868,9 @@ server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request)
           text: JSON.stringify({
             module: "Objection Handling",
             framework: {
-              step_1: "Acknowledge — make them feel heard",
-              step_2: "Clarify — find the real objection",
-              step_3: "Reframe — address the actual concern"
+              step_1: "Acknowledge, make them feel heard",
+              step_2: "Clarify, find the real objection",
+              step_3: "Reframe, address the actual concern"
             },
             ...handler
           }, null, 2)
@@ -887,10 +887,10 @@ server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request)
           text: JSON.stringify({
             module: "Follow-Up Sequences",
             rules: [
-              "Reply in the same thread — never start new",
+              "Reply in the same thread, never start new",
               "Keep each message under 3 lines",
               "Day 5 value-add is your highest-leverage message",
-              "Never say 'just checking in' — it adds no value"
+              "Never say 'just checking in', it adds no value"
             ],
             sequence: sequence
           }, null, 2)
@@ -906,7 +906,7 @@ server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request)
           type: "text",
           text: JSON.stringify({
             module: "Closing System",
-            rule: "When you see buying signals, move to logistics — don't ask 'are you ready to buy?'",
+            rule: "When you see buying signals, move to logistics, don't ask 'are you ready to buy?'",
             buying_signals: BUYING_SIGNALS,
             close: script
           }, null, 2)
@@ -981,7 +981,7 @@ server.setRequestHandler(CallToolRequestSchema, withResponseMeta(async (request)
           type: "text",
           text: JSON.stringify({
             module: "Buying Signals",
-            instruction: "When you see these signals, move to close — don't keep pitching.",
+            instruction: "When you see these signals, move to close, don't keep pitching.",
             signals: BUYING_SIGNALS
           }, null, 2)
         }]
